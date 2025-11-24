@@ -1,0 +1,77 @@
+<UserControl x:Class="InspireToStart.Views.TeacherView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:InspireToStart.ViewModels"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=vm:TeacherViewModel}"
+             Background="White">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="SpaceBetween" Margin="0,0,0,20">
+            <TextBlock Text="Teacher Mode" FontSize="24" FontWeight="Bold"/>
+            <Button Command="{Binding ExitCommand}" Content="Exit" Padding="10,5"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Quotes List -->
+            <GroupBox Header="Manage Quotes" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <ListView ItemsSource="{Binding Quotes}" Margin="0,0,0,10">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Quote" Width="300" DisplayMemberBinding="{Binding Text}"/>
+                                <GridViewColumn Header="Author" Width="150" DisplayMemberBinding="{Binding Author}"/>
+                                <GridViewColumn Header="Action">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Remove" 
+                                                    Command="{Binding DataContext.RemoveQuoteCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                                    CommandParameter="{Binding}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+                    <StackPanel Grid.Row="1">
+                        <TextBlock Text="Add New Quote:"/>
+                        <TextBox Text="{Binding NewQuoteText, UpdateSourceTrigger=PropertyChanged}" Margin="0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                        <TextBox Text="{Binding NewQuoteAuthor, UpdateSourceTrigger=PropertyChanged}" Margin="0,5" ToolTip="Author"/>
+                        <Button Command="{Binding AddQuoteCommand}" Content="Add Quote" HorizontalAlignment="Right" Padding="10,5"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- Settings -->
+            <GroupBox Header="Settings" Grid.Column="1" Margin="10,0,0,0">
+                <StackPanel Margin="10">
+                    <CheckBox IsChecked="{Binding IsStartupEnabled}" Content="Run at Startup" Margin="0,0,0,20"/>
+                    
+                    <TextBlock Text="Change Passcode:" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding CurrentPasscode, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,20"/>
+                    
+                    <Button Command="{Binding SaveSettingsCommand}" Content="Save Settings" HorizontalAlignment="Left" Padding="10,5"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>

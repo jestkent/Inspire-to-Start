@@ -1,0 +1,31 @@
+<Window x:Class="InspireToStart.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:InspireToStart.ViewModels"
+        xmlns:views="clr-namespace:InspireToStart.Views"
+        mc:Ignorable="d"
+        Title="Inspire to Start" 
+        Height="450" Width="800"
+        WindowStyle="None"
+        WindowState="Maximized"
+        ResizeMode="NoResize"
+        Topmost="True"
+        ShowInTaskbar="False">
+    
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:LockScreenViewModel}">
+            <views:LockScreenView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TeacherViewModel}">
+            <views:TeacherView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <ContentControl Content="{Binding CurrentViewModel}"/>
+</Window>
